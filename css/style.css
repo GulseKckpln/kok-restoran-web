@@ -1,0 +1,593 @@
+/* ============================================
+   KÖK RESTORAN — Geleneksel / Krem · Ekru · Bordo
+   ============================================ */
+
+:root {
+  --cream: #f6f2ee;
+  --ecru: #e8e0d6;
+  --ecru-dark: #d4c8bc;
+  --burgundy: #5b1f1a;
+  --burgundy-soft: rgba(91, 31, 26, 0.12);
+  --burgundy-border: rgba(91, 31, 26, 0.35);
+  --text: #2c2522;
+  --muted: #6b5f59;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Source Serif 4", Georgia, serif;
+  --transition: 0.25s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+/* Erişilebilirlik: klavye ile "İçeriğe atla" */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 999;
+  padding: 0.75rem 1rem;
+  background: var(--burgundy);
+  color: var(--cream);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0 0 6px 0;
+  transition: left 0.2s ease;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.6;
+}
+a { text-decoration: none; color: inherit; }
+.container { width: min(1100px, 92%); margin: 0 auto; }
+
+/* ----------------------------------------
+   HEADER — Tek logo, nav üstte / yenilikçi
+   ---------------------------------------- */
+.header {
+  background: var(--cream);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--burgundy-border);
+}
+
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 1.5rem 1.25rem;
+  max-width: 100%;
+}
+
+.nav-top {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+.nav-links {
+  display: flex;
+  gap: 1.75rem;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+.nav-links a {
+  position: relative;
+  padding: 0.35rem 0;
+  color: var(--muted);
+  transition: color var(--transition);
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: var(--burgundy);
+  transition: width var(--transition);
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--burgundy);
+}
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* Tek logo — sadece header'da */
+.brand {
+  display: block;
+  line-height: 0;
+}
+.logo {
+  width: 200px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 10px rgba(91, 31, 26, 0.1));
+}
+
+/* ----------------------------------------
+   HERO — Logo merkezde, arka plan görsel alanı
+   ---------------------------------------- */
+.hero {
+  position: relative;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-bg-image {
+  position: absolute;
+  inset: 0;
+  background-color: var(--ecru);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  /* Türk motifli arka plan: görseli assets/images/hero-motif.jpg olarak ekleyin */
+  background-image: url('../assets/images/hero-motif.jpg');
+}
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  /* Overlay: metin okunaklı kalsın, motif hafif görünsün */
+  background: linear-gradient(180deg, rgba(246,242,238,0.82) 0%, rgba(232,224,214,0.88) 50%, rgba(246,242,238,0.9) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+}
+
+.hero-tagline {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--burgundy);
+  margin: 0 0 0.75rem;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--burgundy);
+  margin: 0 0 0.75rem;
+}
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin: 0 0 1.75rem;
+}
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+.hero-mekan-link {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--burgundy);
+  border: 1px solid var(--burgundy-border);
+  border-radius: 999px;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+.hero-mekan-link:hover {
+  background: var(--burgundy-soft);
+  border-color: var(--burgundy);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+.btn-primary {
+  background: var(--burgundy);
+  color: var(--cream);
+}
+.btn-primary:hover { background: #4a1a16; }
+.btn-outline {
+  background: transparent;
+  color: var(--burgundy);
+  border-color: var(--burgundy-border);
+}
+.btn-outline:hover {
+  background: var(--burgundy-soft);
+}
+
+/* ----------------------------------------
+   MEKAN — İç mekan tasarımları
+   ---------------------------------------- */
+.mekan {
+  background: var(--ecru);
+  padding: 4rem 1.5rem;
+  border-top: 1px solid var(--burgundy-border);
+}
+.mekan-page {
+  min-height: 60vh;
+  padding: 4rem 1.5rem 5rem;
+  border-top: none;
+}
+.mekan-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  text-align: center;
+  margin: 0 0 0.5rem;
+}
+.mekan-desc {
+  text-align: center;
+  color: var(--muted);
+  font-size: 1rem;
+  margin: 0 0 2.5rem;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 2.5rem;
+}
+.mekan-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.mekan-item {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--cream);
+  box-shadow: 0 4px 20px rgba(91, 31, 26, 0.08);
+}
+.mekan-item--featured {
+  box-shadow: 0 8px 32px rgba(91, 31, 26, 0.12);
+  border: 2px solid var(--burgundy-border);
+}
+.mekan-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  vertical-align: middle;
+}
+
+/* ----------------------------------------
+   MENÜ SAYFASI
+   ---------------------------------------- */
+.menu-page {
+  background: var(--cream);
+  padding-bottom: 4rem;
+}
+.menu-page-head {
+  background: var(--ecru);
+  padding: 2.5rem 1.5rem 2rem;
+  border-bottom: 1px solid var(--burgundy-border);
+}
+.menu-page-title {
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  text-align: center;
+  margin: 0 0 0.5rem;
+}
+.menu-page-desc {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  margin: 0;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.menu-page-body {
+  padding: 2.5rem 1.5rem 0;
+}
+.menu-image-wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--ecru);
+  box-shadow: 0 4px 24px rgba(91, 31, 26, 0.08);
+  border: 1px solid var(--burgundy-border);
+}
+.menu-image-link {
+  display: block;
+  line-height: 0;
+}
+.menu-image-link:hover .menu-image {
+  opacity: 0.96;
+}
+.menu-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  vertical-align: middle;
+  transition: opacity 0.2s ease;
+}
+
+/* ----------------------------------------
+   HAKKIMIZDA SAYFASI
+   ---------------------------------------- */
+.about-page {
+  background: var(--cream);
+  padding-bottom: 4rem;
+}
+.about-head {
+  background: var(--ecru);
+  padding: 2.5rem 1.5rem 2rem;
+  border-bottom: 1px solid var(--burgundy-border);
+}
+.about-title {
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  text-align: center;
+  margin: 0 0 0.5rem;
+}
+.about-lead {
+  text-align: center;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  margin: 0;
+  font-style: italic;
+}
+.about-body {
+  padding: 2.5rem 1.5rem 0;
+}
+.about-content {
+  max-width: 640px;
+  margin: 0 auto;
+}
+.about-text {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--text);
+  margin: 0 0 1.25rem;
+}
+.about-text:last-child {
+  margin-bottom: 0;
+}
+
+/* ----------------------------------------
+   REZERVASYON SAYFASI
+   ---------------------------------------- */
+.reservation-page {
+  background: var(--cream);
+  padding-bottom: 4rem;
+}
+.reservation-head {
+  background: var(--ecru);
+  padding: 2.5rem 1.5rem 2rem;
+  border-bottom: 1px solid var(--burgundy-border);
+}
+.reservation-title {
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  text-align: center;
+  margin: 0 0 0.5rem;
+}
+.reservation-lead {
+  text-align: center;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  margin: 0;
+}
+.reservation-body {
+  padding: 2.5rem 1.5rem 0;
+}
+.reservation-form {
+  max-width: 480px;
+  margin: 0 auto;
+}
+.reservation-email {
+  text-align: center;
+  font-size: 0.9375rem;
+  color: var(--muted);
+  margin: 2rem auto 0;
+  max-width: 480px;
+}
+.reservation-email a {
+  color: var(--burgundy);
+  transition: color var(--transition);
+}
+.reservation-email a:hover {
+  color: var(--text);
+}
+
+/* ----------------------------------------
+   FORM ELEMANLARI (Rezervasyon + İletişim)
+   ---------------------------------------- */
+.form-row {
+  margin-bottom: 1.25rem;
+}
+.form-row--half {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+.form-input {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--cream);
+  border: 1px solid var(--burgundy-border);
+  border-radius: 6px;
+  transition: border-color var(--transition);
+}
+.form-input::placeholder {
+  color: var(--muted);
+}
+.form-input:focus {
+  outline: none;
+  border-color: var(--burgundy);
+}
+.form-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b5f59' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.25rem;
+}
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+.form-actions {
+  margin-top: 1.5rem;
+  margin-bottom: 0;
+}
+.btn--submit {
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+}
+
+/* ----------------------------------------
+   SUNUMLAR — Yemek görselleri
+   ---------------------------------------- */
+.sunumlar-section {
+  background: var(--cream);
+  padding: 4rem 1.5rem;
+  border-top: 1px solid var(--burgundy-border);
+}
+.sunumlar-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  text-align: center;
+  margin: 0 0 0.5rem;
+}
+.sunumlar-desc {
+  text-align: center;
+  color: var(--muted);
+  font-size: 1rem;
+  margin: 0 0 2.5rem;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 2.5rem;
+}
+.sunumlar-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.sunumlar-item {
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--ecru);
+  box-shadow: 0 4px 16px rgba(91, 31, 26, 0.06);
+}
+.sunumlar-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 4/3;
+}
+
+/* ----------------------------------------
+   FOOTER
+   ---------------------------------------- */
+.footer {
+  background: var(--cream);
+  border-top: 1px solid var(--burgundy-border);
+  padding: 1.5rem;
+}
+.footer-inner {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.footer-inner p { margin: 0; }
+
+/* ----------------------------------------
+   MOBİL
+   ---------------------------------------- */
+@media (max-width: 860px) {
+  .logo { width: 160px; }
+  .nav-links { font-size: 0.75rem; gap: 1.25rem; letter-spacing: 0.05em; }
+  .hero-cta { flex-direction: column; }
+  .btn { width: 100%; max-width: 260px; }
+  .mekan-gallery { grid-template-columns: 1fr; gap: 1.25rem; }
+  .mekan-item--featured { order: -1; }
+  .sunumlar-gallery { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .logo { width: 130px; }
+  .nav-links { gap: 1rem; }
+  .hero-title { font-size: 1.5rem; }
+  .mekan { padding: 3rem 1rem; }
+  .mekan-title { font-size: 1.5rem; }
+  .sunumlar-gallery { grid-template-columns: 1fr; }
+  .sunumlar-section { padding: 3rem 1rem; }
+  .menu-page-head { padding: 2rem 1rem 1.5rem; }
+  .menu-page-body { padding: 2rem 1rem 0; }
+  .menu-page-title { font-size: 1.5rem; }
+  .menu-page-desc { font-size: 0.875rem; }
+  .about-head { padding: 2rem 1rem 1.5rem; }
+  .about-body { padding: 2rem 1rem 0; }
+  .about-title { font-size: 1.5rem; }
+  .about-text { font-size: 1rem; }
+  .reservation-head { padding: 2rem 1rem 1.5rem; }
+  .reservation-body { padding: 2rem 1rem 0; }
+  .reservation-title { font-size: 1.5rem; }
+  .form-row--half { grid-template-columns: 1fr; }
+}
